@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The invisible map: how CES navigates booth to booth - Web Surfaces UK</title>
+<meta name="description" content="GPS dies at the door of the Las Vegas Convention Center. What replaces it is a Bluetooth beacon network, an AI-drawn map and a blue dot accurate to a few metres - the most useful technology at CES that nobody exhibits.">
+<link rel="icon" href="../../assets/img/favicon.png">
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body>
+<div class="banding"></div>
+<div class="wrap">
+<div class="top"><a class="brand" href="../../index.html"><img src="../../assets/img/web-surfaces-mark.png" alt=""><b>WEB <span>SURFACES</span> <i>UK</i></b></a>
+<nav><a href="../../projects/index.html">Projects</a><a href="../../reviews/index.html">Reviews</a><a href="../../events/index.html">Events</a><a href="../../about/index.html">About</a><a href="../../press/index.html">Press</a></nav></div>
+<article><div class="kick">Events</div><h1>The invisible map: how CES navigates booth to booth</h1>
+<p class="byline">By Ian Walker - 14 December 2026</p>
+<img class="heroimg" src="../../assets/img/articles/pointr.jpg" alt="Crowds on the CES show floor">
+<p class="standfirst">GPS dies at the door of the Las Vegas Convention Center. What replaces it is a Bluetooth beacon network, an AI-drawn map and a blue dot accurate to a few metres - the most useful technology at CES that nobody exhibits.</p>
+<p>CES spans more than eight million square feet across a dozen Las Vegas venues, with over 4,100 exhibitors and around 148,000 attendees. Finding one booth among thousands, in halls where satellite signals cannot reach, is a genuine technical problem - and for the last two shows it has been solved by two companies most attendees never hear named: Eventbase, which builds the official CES app, and Pointr, a London indoor-location company whose mapping and positioning software runs inside it.</p>
+
+<h2>Why GPS fails indoors</h2>
+<p>Satellite navigation depends on timing signals from orbit, and those signals are extraordinarily weak by the time they reach Earth - weaker than the thermal noise in a receiver, recovered only by correlation. A convention centre roof, steel structure and several floors of concrete attenuate them below usability, and what little leaks through windows and atria reflects off surfaces, producing positions that jump tens of metres. Outdoors, your phone knows where it is to a few metres. Step inside the LVCC and that certainty evaporates. Every indoor positioning system since has been an attempt to rebuild the blue dot from other signals.</p>
+
+<h2>Layer one: the map itself</h2>
+<p>Before anything can be located, the building has to exist as data. Pointr's MapScale engine takes the venue's CAD floor plans - the architectural drawings with walls, doors, booth plots and labels - and converts them into interactive 3D maps with points of interest. It does this with two kinds of AI working together: computer vision trained on thousands of previous maps works out which drawn features are rooms, walls, stairwells, lifts and open areas, while a large language model parses the text embedded in the drawing to name and categorise spaces in context - a waiting room in a hospital, a meeting room in an office, a booth at a trade show. Pointr claims 95% consistency in feature detection, with a traffic-light system flagging large changes when a revised plan is uploaded, and human finishing touches such as logos preserved between updates.</p>
+<p>The important part for navigation is not the pretty 3D rendering. It is that the map is a routable graph: booths, session rooms, entrances and amenities are nodes, aisles and corridors are walkable edges, and lifts and escalators connect floors. A route from booth 40708 to booth 10708 is a shortest-path calculation over that graph, which is why the app can send you down the correct aisle rather than drawing a straight line through three exhibitors' stands. Favourited exhibitors are overlaid on the same map, and directions can be started from an exhibitor profile, a session listing or an amenity search.</p>
+
+<h2>Layer two: positioning without satellites</h2>
+<p>The blue dot comes from Bluetooth Low Energy. Beacons - small radio transmitters, or Bluetooth-capable Wi-Fi access points and smart lighting already installed in the venue - broadcast identifiers continuously. At the LVCC, Pointr used the venue's existing Bluetooth beacon infrastructure rather than installing its own, adding hardware only where accuracy needed help. Your phone hears several of these signals at once and measures their strength.</p>
+<p>Signal strength alone is a poor ruler. Bodies absorb 2.4&nbsp;GHz radio, metal booth structures reflect it, and a phone in a pocket hears a different world from a phone in a hand. So Pointr's Deep Location platform fuses the radio measurements with the phone's motion sensors and runs machine-learning models over the combination - estimating position, orientation and floor. It deliberately avoids relying on the phone compass, which is unreliable inside steel-framed halls, and avoids geomagnetic fingerprinting, which is laborious to survey and maintain. Position is computed on the phone itself, edge computing in the jargon, so accuracy does not depend on how many other attendees are navigating at the same time or whether the hall network is saturated. Maps are cached for offline use for the same reason.</p>
+<p>The claimed result is 1-3 metre accuracy, floor detection within about three seconds, and automatic handover between indoor positioning and GPS as you move between buildings. Treat the accuracy figure as a best case: it will be worst exactly when the halls are fullest, because a crowd is, radio-wise, a large bag of water standing between your phone and the beacons.</p>
+
+<h2>Layer three: routing and the attendee layer</h2>
+<p>With a position on a routable map, the rest is familiar from outdoor navigation: turn-by-turn prompts, re-routing when you wander off, multi-floor instructions that send you to the right escalators, and indoor-outdoor transitions when a route crosses between venues. Eventbase wraps this in the attendee-facing app - schedule, exhibitor directory, favourites, session listings - so a route can begin from "the session I saved" rather than from a booth number typed by hand.</p>
+<p>The system also watches, in aggregate. Organisers receive analytics on the most visited points of interest, booth interactions and repeat visits, engagement hotspots, and search behaviour including failed searches - which tells them which labels attendees expected and did not find. Pointr says location data is anonymised and owned by the venue. At CES 2026 the numbers were substantial: 734,799 navigation sessions and 91% positive user feedback, with high repeat usage across multi-venue journeys. For context, that is roughly five navigation sessions for every attendee.</p>
+
+<table class="specs">
+<tr><th>App</th><td>Official CES app, built by Eventbase</td></tr>
+<tr><th>Indoor mapping &amp; positioning</th><td>Pointr - MapScale AI mapping, Deep Location positioning</td></tr>
+<tr><th>Positioning signal</th><td>Bluetooth Low Energy beacons and existing venue infrastructure (Wi-Fi access points, smart lighting)</td></tr>
+<tr><th>Claimed accuracy</th><td>1-3 metres; floor detection within ~3 seconds</td></tr>
+<tr><th>Scale at CES</th><td>8+ million sq ft, 12 venues; blue dot at LVCC and Venetian Expo</td></tr>
+<tr><th>CES 2026 usage</th><td>734,799 navigation sessions; 91% positive feedback</td></tr>
+<tr><th>Phone needs</th><td>Bluetooth on, precise location permission, app installed and signed in</td></tr>
+</table>
+
+<h2>The glasses gap</h2>
+<p>Here is the part that matters for smart glasses. Rokid display glasses can show Google Maps arrows in both lenses; Meta Ray-Ban Display can show a colour map; even screenless Wayfarers now speak walking directions, and all of that works on the streets of Las Vegas. None of it works booth to booth, because the indoor position is computed inside the closed CES app by Pointr's software. There is no feed of "you are here, your next booth is forty metres to the left" for a glasses maker to display.</p>
+<p>That is a missed surface. A heads-up display is arguably the natural home for indoor wayfinding - an arrow at the edge of vision beats a phone held at waist height in a crowd - and the technology to compute the position already exists in every attendee's pocket. What is missing is an interface: an API, a wearable SDK, or simply notifications rich enough for glasses to mirror. Until Eventbase and Pointr expose indoor position to wearables, booth-to-booth navigation stays a phone job, and glasses remain the glanceable layer for what is next rather than how to get there.</p>
+
+<h2>What to watch</h2>
+<p>Three things would change the picture. First, wearable access to indoor position, as above. Second, camera-based visual positioning, which some venues are trialling as a beacon-free alternative - point the phone, and the building recognises itself. Third, AI agents with a sense of space: Pointr's recent mapping work explicitly aims at giving AI systems structured knowledge of buildings, so an assistant could answer "where is the nearest quiet place to take a call near booth 23041?" rather than merely routing to a pin.</p>
+<p>For now, the practical advice is unglamorous: install the CES app before you fly, sign in with your registration email, favourite your exhibitors, keep Bluetooth on, and hold the phone where it can hear the building. The most useful technology at CES is the one quietly telling 148,000 people which aisle to turn down.</p>
+
+<h2>Sources</h2>
+<p><a href="https://www.pointr.tech/blog/ces-event-maps-wayfinding-case-study">Pointr - CES event maps and wayfinding case study</a><br>
+<a href="https://www.eventbase.com/pointr">Eventbase - Pointr AI mapping, wayfinding and positioning</a><br>
+<a href="https://www.pointr.tech/technology/deep-location">Pointr - Deep Location technology</a><br>
+<a href="https://www.pointr.tech/solutions/location-based-engagement/mapscale">Pointr - MapScale AI mapping</a></p>
+</article>
+<footer><span>© Web Surfaces UK - Ian Walker, Gloucestershire</span><span><a href="mailto:ian@websurfaces.uk">ian@websurfaces.uk</a></span></footer>
+</div>
+<div class="banding"></div>
+</body>
+</html>
