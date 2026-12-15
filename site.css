@@ -1,0 +1,72 @@
+
+/* Web Surfaces UK - colours and banding from the logo:
+   navy outline, mid blue body, pale blue highlight. */
+:root{--navy:#04122b;--deep:#0a2450;--blue:#1b5fb4;--mid:#2f7fd0;--pale:#7ec3f0;--text:#dcebfb;--muted:#9dbfdd;--faint:#7fa6cf;--line:#1d4070}
+*{box-sizing:border-box}
+body{margin:0;background:var(--navy);color:var(--text);font:17px/1.6 Arial,Helvetica,sans-serif;
+background-image:radial-gradient(1000px 520px at 50% -100px,#143d7a 0%,#04122b 64%)}
+/* Two-colour banding echoing the stripes in the WS mark */
+.banding{height:10px;background:repeating-linear-gradient(90deg,var(--deep) 0 34px,var(--blue) 34px 52px,var(--pale) 52px 62px,var(--mid) 62px 92px)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px 64px}
+a{color:var(--pale)}
+.top{display:flex;justify-content:space-between;align-items:center;padding:20px 0;flex-wrap:wrap;gap:14px}
+.brand{display:flex;align-items:center;gap:14px;text-decoration:none}
+.brand img{height:56px;filter:drop-shadow(0 0 14px rgba(84,164,235,.55))}
+.brand b{font-size:23px;letter-spacing:.2em;color:#fff}.brand b span{color:var(--pale)}.brand b i{color:var(--mid);font-style:normal}
+nav a{color:#b9d9f7;text-decoration:none;margin-left:20px;font:700 13px Arial;letter-spacing:.12em;text-transform:uppercase}
+nav a:hover{color:#fff}
+.hero{display:grid;grid-template-columns:1fr 1.15fr;gap:40px;align-items:center;padding:34px 0 44px}
+.hero .mark{height:120px;margin-bottom:18px;filter:drop-shadow(0 0 22px rgba(84,164,235,.65))}
+.hero h1{font-size:50px;line-height:1.07;margin:0 0 16px;font-weight:800;color:#fff}
+.hero h1 .line1{color:#fff}.hero h1 .line2{color:var(--pale)}.hero h1 .line3{color:var(--mid)}
+.hero p{font-size:19px;color:#b9d9f7;margin:0 0 22px}
+.cta{display:inline-block;border:2px solid var(--pale);color:#fff;padding:11px 20px;font:800 13px Arial;letter-spacing:.15em;text-transform:uppercase;text-decoration:none}
+.cta:hover{background:var(--blue)}
+.leadphoto{margin:0}.leadphoto img{width:100%;display:block;border-radius:4px;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.leadphoto figcaption{font-size:12.5px;color:var(--faint);margin-top:8px}
+.sectionhead{display:flex;align-items:center;gap:18px;margin:10px 0 6px}
+.sectionhead h2{font-size:15px;letter-spacing:.24em;text-transform:uppercase;color:var(--pale);margin:0}
+.sectionhead .banding{flex:1;height:6px}
+.story{display:grid;grid-template-columns:280px 1fr;gap:28px;padding:26px 0;align-items:center;border-bottom:1px solid #17345e}
+.story .thumb img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block;border-radius:4px;box-shadow:0 12px 30px rgba(0,0,0,.45)}
+.story h3{font-size:28px;line-height:1.2;margin:7px 0 8px}
+.story h3 a{color:#fff;text-decoration:none}.story h3 a:hover{color:var(--pale)}
+.story p{margin:0;color:#b9d9f7;font-family:Georgia,serif;font-size:17.5px}
+.kick{font:800 11.5px Arial;letter-spacing:.18em;text-transform:uppercase;color:var(--pale)}
+.spec{font-size:13px;color:var(--faint);margin-top:9px}
+article{max-width:800px;padding-top:26px}
+article .heroimg{width:100%;border-radius:4px;box-shadow:0 20px 50px rgba(0,0,0,.5);margin:18px 0 6px}
+article h1{font-size:40px;line-height:1.12;color:#fff;margin:10px 0}
+.standfirst{font-size:20px;color:#b9d9f7;font-family:Georgia,serif}
+article p,article li{font-family:Georgia,serif;font-size:17.5px;color:#d7e7f8}
+article h2{font-size:19px;color:#fff;border-bottom:2px solid var(--mid);padding-bottom:5px;margin:32px 0 12px}
+.byline{font:700 12px Arial;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+table.specs{width:100%;border-collapse:collapse;margin:14px 0;background:rgba(10,36,80,.45)}
+table.specs th,table.specs td{border:1px solid var(--line);padding:9px 11px;text-align:left;font-size:15px;vertical-align:top}
+table.specs th{font:800 11.5px Arial;letter-spacing:.1em;text-transform:uppercase;color:var(--pale);width:32%}
+table.wide th{width:auto;background:var(--deep)}
+footer{margin-top:42px;padding-top:6px;font-size:13px;color:var(--faint);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+@media(max-width:820px){.hero{grid-template-columns:1fr}.hero h1{font-size:36px}
+.story{grid-template-columns:150px 1fr;gap:18px}.story h3{font-size:21px}.story p{display:none}article h1{font-size:31px}}
+@media(max-width:520px){.story{grid-template-columns:1fr}.story p{display:block}}
+
+/* Paired thin lines, as in the logo: pale line above, mid-blue line below */
+.banding{height:8px;background:linear-gradient(to bottom,var(--pale) 0 2px,transparent 2px 5px,var(--mid) 5px 7px,transparent 7px)}
+.sectionhead .banding{flex:1}
+article h2{border-bottom:none;padding-bottom:12px;background:linear-gradient(to bottom,transparent calc(100% - 8px),var(--pale) calc(100% - 8px) calc(100% - 6px),transparent calc(100% - 6px) calc(100% - 3px),var(--mid) calc(100% - 3px) calc(100% - 1px),transparent calc(100% - 1px))}
+.story{border-bottom:none;padding-bottom:34px;background:linear-gradient(to bottom,transparent calc(100% - 8px),rgba(126,195,240,.55) calc(100% - 8px) calc(100% - 6px),transparent calc(100% - 6px) calc(100% - 3px),rgba(47,127,208,.55) calc(100% - 3px) calc(100% - 1px),transparent calc(100% - 1px))}
+/* Rokid HUD mock-up: green on black, as seen in the lens */
+.hudrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin:20px 0}
+.hud{background:#000;border:1px solid #14532d;border-radius:14px;padding:18px 20px;box-shadow:0 0 24px rgba(34,197,94,.18) inset,0 14px 34px rgba(0,0,0,.5);font-family:"Courier New",monospace;color:#4ade80}
+.hud .hudhead{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:#22c55e;border-bottom:1px solid #14532d;padding-bottom:8px;margin-bottom:10px}
+.hud div.line{font-size:19px;line-height:1.55;text-shadow:0 0 8px rgba(74,222,128,.65);white-space:nowrap;overflow:hidden}
+.hud .hudfoot{font-size:11.5px;color:#16a34a;margin-top:10px}
+
+.hud div.line{font-size:16.5px}
+/* Simple bar charts, site colours */
+.chart{margin:18px 0 8px}
+.bar-row{display:grid;grid-template-columns:150px 1fr 44px;gap:10px;align-items:center;margin:5px 0;font:13px Arial;color:#b9d9f7}
+.bar-row .bar{height:16px;background:linear-gradient(90deg,var(--blue),var(--mid));border-radius:2px;min-width:2px}
+.bar-row .n{text-align:right;color:var(--pale);font-weight:700}
+.chart-note{font-size:12.5px;color:var(--faint);margin-top:8px}
+@media(max-width:520px){.bar-row{grid-template-columns:104px 1fr 36px;font-size:12px}}

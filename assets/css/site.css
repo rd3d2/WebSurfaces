@@ -1,5 +1,5 @@
 
-/* Web Surfaces UK — colours and banding from the logo:
+/* Web Surfaces UK - colours and banding from the logo:
    navy outline, mid blue body, pale blue highlight. */
 :root{--navy:#04122b;--deep:#0a2450;--blue:#1b5fb4;--mid:#2f7fd0;--pale:#7ec3f0;--text:#dcebfb;--muted:#9dbfdd;--faint:#7fa6cf;--line:#1d4070}
 *{box-sizing:border-box}
@@ -63,3 +63,10 @@ article h2{border-bottom:none;padding-bottom:12px;background:linear-gradient(to 
 .hud .hudfoot{font-size:11.5px;color:#16a34a;margin-top:10px}
 
 .hud div.line{font-size:16.5px}
+/* Simple bar charts, site colours */
+.chart{margin:18px 0 8px}
+.bar-row{display:grid;grid-template-columns:150px 1fr 44px;gap:10px;align-items:center;margin:5px 0;font:13px Arial;color:#b9d9f7}
+.bar-row .bar{height:16px;background:linear-gradient(90deg,var(--blue),var(--mid));border-radius:2px;min-width:2px}
+.bar-row .n{text-align:right;color:var(--pale);font-weight:700}
+.chart-note{font-size:12.5px;color:var(--faint);margin-top:8px}
+@media(max-width:520px){.bar-row{grid-template-columns:104px 1fr 36px;font-size:12px}}
