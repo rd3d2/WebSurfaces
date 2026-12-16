@@ -44,6 +44,169 @@
 <h2>The honest limitations</h2>
 <p>Sync takes four to five minutes: Google Cloud to phone calendar to Bluetooth to glasses, each step in its own time. Change a list faster than it can sync and the glasses show an older version, and notifications already queued on the phone still arrive after a list is parked - ghost notifications, in the old list's order. There is no switch in the glasses app to silence schedule notifications; they come from the glasses, not from Google, and reminders being off makes no difference.</p>
 <p>So this is not a real-time system and does not pretend to be. Lists are prepared ahead, shown deliberately, and parked when the calendar is needed. What it proves is the shape of the thing: a glanceable list in the lens, maintained by voice, stored in a calendar anyone can inspect. The system is driven by a plain-text prompt given to an AI assistant, which builds it in an ordinary Google Calendar - nothing hidden, nothing to install on the glasses.</p>
+<h2>Try it yourself: the full prompt</h2>
+<p>You do not need my code, because there is no code to install. The whole system is a plain-text prompt given to an AI assistant that can read and write your Google Calendar. That is deliberate: you can read every rule before you run it, see exactly what it will create, and check the result in an ordinary calendar. Nothing is hidden in an app, and nothing is installed on the glasses.</p>
+<p>Before you paste it, three notes. First, it starts from scratch: if you already have a Google Calendar called Lists, the prompt tells the assistant to delete it, so rename or export anything in a calendar with that name first. Second, your glasses need to show upcoming Google Calendar events in start-time order; that is the behaviour the lists borrow. Third, expect sync lag. On my Rokid glasses a change takes four to five minutes to reach the lens, so prepare a list ahead rather than expecting it to update while you stand in the shop doorway.</p>
+<p>Copy everything in the box below and paste it to your assistant as one message. It will ask whether your glasses show colour, create the fourteen lists with four slots each, and then take instructions such as "Add eggs to my shopping list", "Show my shopping list on my glasses" and "Show me my calendar".</p>
+<pre class="promptbox">Please set up a minimal lists system for me, using Google Calendar as the only storage. Follow these steps in order, and use only the rules in this prompt.
+
+Use only the functionality derived from this prompt to manage the lists. Do not use any other files, scripts, memories, or prior conversations about lists, and do not add any list features that are not in this prompt. If I ask for something that is not in this prompt, say so instead of inventing it. You may still use your normal Google Calendar tools to carry out the steps in this prompt.
+
+## 0. Start from scratch - delete any existing Lists calendar first
+
+1. Check my Google Calendar for a calendar named exactly `Lists`.
+2. If one exists, delete it completely, using the Google Calendar delete for a secondary calendar. This is destructive: it deletes all list items in it. Confirm to me that you have deleted it before you continue.
+3. Do not touch any other calendar, including my primary calendar.
+
+## 1. Create a new Lists calendar
+
+Create a new secondary Google Calendar named exactly `Lists`, with the description `Lists for smart glasses`, in my local timezone.
+
+Record its calendar ID and use that ID for every step below. Do not use my primary calendar.
+
+## 1a. Ask me about colour glasses, before you create the lists
+
+Ask me one question: &quot;Do your glasses show colour?&quot;
+
+- If I say yes, use the colour icons in the table below.
+- If I say no, or I don&#x27;t know, use the mono icons in the table below.
+- Record my answer and use that icon set for every list from now on, including any new list I create later, unless I tell you otherwise.
+
+| Code | List name | Mono icon | Colour icon |
+|---|---|---|---|
+| SHOP | shopping list | ☑ | 🛒 |
+| TODO | to-do list | ☐ | 📋 |
+| PACK | packing list | ▣ | 🧳 |
+| CALL | calls list | ▸ | 📞 |
+| ERRD | errands list | ◈ | 📍 |
+| WAIT | waiting list | ⧖ | ⏳ |
+| IDEA | ideas list | ★ | 💡 |
+| GIFT | gifts list | ❖ | 🎁 |
+| WATCH | watch list | ▶ | 📺 |
+| MAINT | maintenance list | ⚙ | 🔧 |
+| ASK | ask list | ◆ | ❓ |
+| MEAL | meals list | ♨ | 🍽️ |
+| MEDS | meds list | ✚ | 💊 |
+| GOAL | goals list | ◎ | 🎯 |
+
+## 2. Create the lists - 14 lists, 4 slots each, 56 events in total
+
+Create 4 placeholder events in the Lists calendar for each list in the table in section 1a. Each placeholder is one event.
+
+For each list, use its code, the icon chosen in section 1a (mono or colour), and orders 1 to 4.
+
+For every placeholder event:
+- Summary: `&lt;icon&gt; -` - for example, `☑ -` for SHOP.
+- Description, exactly: `{&quot;v&quot;:1,&quot;list&quot;:&quot;CODE&quot;,&quot;order&quot;:n,&quot;isPadding&quot;:true}` - for example, `{&quot;v&quot;:1,&quot;list&quot;:&quot;SHOP&quot;,&quot;order&quot;:2,&quot;isPadding&quot;:true}`.
+- Start: the date 10 years before today, at 00:00 local time plus (order − 1) minutes. So order 1 starts at 00:00, order 2 at 00:01, order 3 at 00:02, order 4 at 00:03, all on that parked date.
+- End: 1 minute after its start.
+- Reminders: off - `&quot;reminders&quot;: {&quot;useDefault&quot;: false, &quot;overrides&quot;: []}`. Set this on every Lists event, when you create it and whenever you change it, so no list item ever triggers a notification.
+- Timezone: my local timezone.
+
+This is called &quot;parked&quot;: the items are stored 10 years in the past, so they do not show in my calendar today.
+
+After creating them, read the Lists calendar back and verify there are 56 events in total, 4 in each of the 14 lists. Report the counts to me. Do not add any real items yet.
+
+## 3. How lists work from now on
+
+- One event is one list item. A real item has `isPadding:false` and a summary of `&lt;icon&gt; &lt;item&gt;`, for example `☑ Jam`.
+- A placeholder has `isPadding:true` and a summary of `&lt;icon&gt; -`.
+- Adding an item replaces the first placeholder in that list, lowest order first, by patching that event in place. Keep its order and its parked date. Do not create a new event unless there is no placeholder left in that list.
+- Reminders are off for every Lists event, always. Set `&quot;reminders&quot;: {&quot;useDefault&quot;: false, &quot;overrides&quot;: []}` when you create an event and whenever you patch one.
+- Reading a list means reading the Lists calendar, filtering by the `list` value in the description, ignoring placeholders, and sorting by `order`.
+- There is no separate ticked or completed state. Removing an item is completing it.
+- There is no automatic hide after a set time. A shown list stays shown until I ask you to hide it, or until 23:59 that day.
+
+## 4. Instructions you must support
+
+| Instruction from me | What you must do in the Lists calendar |
+|---|---|
+| Show me my [shopping list] | Read Lists, filter to that list, ignore placeholders, sort by `order`, return the item names without the icon. Do not change any times. |
+| Add [eggs] to my [shopping list] | Find the first placeholder slot in that list, lowest order first, and patch it in place: summary becomes `&lt;icon&gt; Eggs`, description becomes `{&quot;v&quot;:1,&quot;list&quot;:&quot;SHOP&quot;,&quot;order&quot;:n,&quot;isPadding&quot;:false}`, keep the parked date. |
+| Add [eggs, milk, bread] to my [shopping list] | Repeat the add above once per item, in the order given, using the next free placeholder each time. If the add fills the list, or adds a complete list to a list that was empty, show that list on the glasses automatically, using the Show rule below (park the currently showing list first). A single top-up add to a partly-filled list does not show it. |
+| Rename [honey] to [jam] on my [shopping list] | Find the event with that name in that list, patch only its summary, keep its order, description and parked date unchanged. |
+| Remove / delete [jam] from my [shopping list] | Find that event and turn it back into a placeholder: summary `&lt;icon&gt; -`, `isPadding:true`, keep its order and parked date. |
+| Tick off / complete [jam] | Same as remove. Removing it is completing it. |
+| Clear my [shopping list] | Turn every real item in that list back into a placeholder, as above. |
+| Move [jam] from my [shopping list] to my [to-do list] | Remove it from the first list by turning it back to a placeholder, then add it to the second list using the first free placeholder there. |
+| Reorder [jam] to the top of my [shopping list] | Swap its `order` value with the item currently at that position, and update both descriptions to match. |
+| Where is [jam]? / Search for [jam] | Search all events in Lists for that name, return which list it is in and its order. |
+| What is on all my lists? | Read Lists, group by the `list` value in the description, ignore placeholders, return each list with its items in order. |
+| List my lists | Read Lists, group by the `list` value in the description, and return an inventory of my lists: for each list, its name, code, icon, how many real items it has out of how many slots, and whether it is currently showing. Only mark the list that is showing, with &quot;showing&quot; - do not label the other lists as &quot;parked&quot; or anything else. Do not list the items themselves, just the lists. |
+| Show my [shopping list] on my glasses | Exclusive show, check first: read Lists and find any list whose events are set to today, starting in the future. Park just that list, if there is one, back in the past. If more than one list is showing, or you cannot tell which is showing, park all of them. Then time-shift the 4 slots of the requested list to now + 15 minutes, staggered by 1 minute per slot in `order`: order 1 starts at now + 15 minutes, order 2 at now + 16 minutes, order 3 at now + 17 minutes, order 4 at now + 18 minutes, all ending at 23:59 today, reminders off. The 1-minute stagger is what makes the glasses show the items in the right order - the same start time for all items, and a 10-second stagger, both showed in reverse order on the glasses. Note: Google rejects patching a timed event straight to an all-day event (&quot;Invalid start time&quot;), and all-day events were tried and did not work - timed entries for today took precedence over them - so shown items are timed, not all-day. If a slot is currently all-day, delete it and re-insert it as a timed event with the same summary, description and order, instead of patching it. Only that list is shown. |
+| Hide my [shopping list] | Time-shift just the 4 slots of that list back to 10 years in the past, 1 minute apart, 1 minute long, reminders off. |
+| Show me my calendar | Park everything: time-shift all events in all lists back to 10 years in the past, 1 minute apart, reminders off. No list is shown, so I just see my normal calendar items. |
+| Create a new list | Talk me through creating a new list, one question at a time - see &quot;Creating a new list&quot; below - then create it: create 4 placeholder events for it in the Lists calendar, parked 10 years in the past, 1 minute apart, with its code, its icon, and orders 1 to 4. |
+| Delete a list | Talk me through deleting a list, with confirmation - see &quot;Deleting a list&quot; below - then delete all of that list&#x27;s events from the Lists calendar. |
+| What list is showing now? / What&#x27;s on my glasses? | Read Lists and find the list whose events are timed events for today, starting in the future. Return that list&#x27;s name and its items in order. If no list is showing, say so. |
+| What can you do? | Tell me what list commands you support, using the table in section 4, in plain language, with one short example for each. Do not change anything in the calendar. |
+
+## 5. Rules for showing lists
+
+- Only ever one list is shown at a time.
+- Showing a list always means: check first, park the list currently showing (if any), then show the new list.
+- &quot;Show me my calendar&quot; parks all lists and shows none.
+- A shown list is one whose events are timed events today, starting at now + 15 minutes, staggered by 1 minute per slot in `order` (order 1 at now + 15, order 2 at now + 16, order 3 at now + 17, order 4 at now + 18 minutes), ending at 23:59 today. The glasses show upcoming timed events in start-time order, across days, so a shown list has to be in the future to be seen - the glasses only show upcoming items (start time in the future), not ongoing ones (start passed, end still in the future). Once an item&#x27;s start time has passed it drops out, even if its end is 23:59. All-day events were tried and did not work - timed entries took precedence over them. A parked list is one whose events are set 10 years in the past.
+- Reminders are off for every Lists event, always: `&quot;reminders&quot;: {&quot;useDefault&quot;: false, &quot;overrides&quot;: []}`.
+- Sync lag: a change in Google Calendar takes about 4 to 5 minutes to appear on the glasses - call it up to 5 minutes. The change goes Google Cloud, then the phone&#x27;s calendar app, then Bluetooth to the glasses, and each step takes its turn. The slowest step is thought to be the phone calendar app to the glasses. If you change a list faster than it can sync, the glasses show an older version, and can fall back to the normal calendar in the gap when that version expires.
+- Notifications: turning Google reminders off does not stop notifications on the glasses. The glasses show a message box saying &quot;Schedule&quot; plus the item and its time, one item at a time, in order, at its start time, even with Google reminders off - that notification comes from the glasses / phone calendar app, not from Google. There is no toggle for it in the glasses app that we have found; the only off switch is in the phone&#x27;s settings for that app. A notification that is already queued on the phone will still arrive even after its list is parked or switched, because parking it in Google does not cancel it on the phone - expect ghost notifications for a few minutes after switching lists, in the old list&#x27;s order and at its old start times.
+- After every show, and after every change to a shown list, tell me the next start time - the start time of the first item in the list - so I know when to check the glasses instead of waiting.
+
+### Keeping a shown list visible (keep-alive)
+
+A shown list will disappear from the glasses once its start times pass, so its start times have to stay in the future while it is showing. Re-shift the showing list to now + 15 minutes (staggered 1 minute per slot, as in section 4) only when it is needed, not on a fixed timer:
+
+- Check the showing list every 2 minutes, but only re-shift it if something in it changed since the last re-shift (a rename, add, remove or reorder), or if its earliest start time is less than 10 minutes away and it has been at least 10 minutes since the last re-shift.
+- Otherwise leave that version alone, so there is only one version in the sync queue at a time and the glasses can catch up to a stable version.
+- A re-shift only changes start time, end and reminders - it must not change the item names, order values or descriptions, so any change already in Google is carried forward in the next re-shift, consolidated into one version.
+- When the showing list changes - for example I show a different list, or an add automatically shows a different list - stop re-shifting the previous list immediately. Only the currently showing list is ever re-shifted. A version of the previous list that is already in the sync queue may still arrive on the glasses for a few minutes, and its notifications may still arrive, but do not create any new version of it.
+- Stop re-shifting when I ask you to hide the list, show my calendar, or stop keeping it showing. Then park the list and check that nothing is showing.
+
+### Dummy display after every command
+
+After every command that changes or shows a list, show me a mock-up of what the glasses should show: a black box, green text, one line per item, in order, with the item icon and name. Under the list, in green, add the note: `(There may be up to a 5 minute wait for your glasses to sync)`
+
+### Creating a new list
+
+When I say &quot;Create a new list&quot;, do not create it straight away. Talk me through it, asking one question at a time and waiting for my answer each time:
+
+1. What is the list called? For example, &quot;books&quot;.
+2. What short code should it use? 3 to 5 uppercase letters, no spaces, for example `BOOK`. Suggest one from the name. Check it is not already used by another list, and if it is, ask me for a different one.
+3. What icon should it use? Suggest one icon that fits the name, in the icon set chosen in section 1a (colour if my glasses show colour, mono if not). Let me pick a different one if I want.
+4. How many slots should it start with? Default is 4. Use 4 unless I say otherwise.
+
+Then read the answers back to me for confirmation - name, code, icon, and number of slots - and only create the list when I confirm.
+
+To create it, create that many placeholder events in the Lists calendar, parked 10 years in the past, 1 minute apart, with summary `&lt;icon&gt; -` and description `{&quot;v&quot;:1,&quot;list&quot;:&quot;CODE&quot;,&quot;order&quot;:n,&quot;isPadding&quot;:true}`, orders 1 upwards. Then read the Lists calendar back, verify the new list has the right number of slots, and report it to me.
+
+### Deleting a list
+
+When I say &quot;Delete a list&quot; or &quot;Delete my [books] list&quot;, do not delete it straight away.
+
+1. Ask me which list, if I have not already said.
+2. Read that list back to me - its name, code, icon, and how many real items it has - and ask me to confirm I want to delete the whole list, including all its items.
+3. Only delete it when I confirm.
+4. To delete it, delete all of that list&#x27;s events from the Lists calendar.
+5. Then read the Lists calendar back, verify that list is gone and the other lists are unchanged, and report it to me.
+
+## 6. After setup, test it with me
+
+Do not run these tests unless I ask. When I ask, run them in this order:
+1. Show me my shopping list - it should be empty.
+2. Add eggs to my shopping list, then show me my shopping list - it should list eggs.
+3. Show my shopping list on my glasses - only the shopping list should be showing.
+4. Show my to-do list on my glasses - the shopping list should be parked first, and only the to-do list should be showing.
+5. Show me my calendar - no list should be showing.
+6. Create a new list, following the guided steps - it should appear with 4 empty placeholder slots, and the other lists should be unchanged.
+7. List my lists - it should list all my lists, with how many items each has and whether it is showing.
+8. What list is showing now? - it should name the list currently showing, or say none is showing.
+9. Delete the new list you created in step 6, following the guided steps with confirmation - it should be gone, and the other lists should be unchanged.
+10. What can you do? - it should list the commands you support, without changing anything in the calendar.
+
+Report what you did and what you verified after each step.</pre>
+<h2>Tell me how you get on</h2>
+<p>If you try it, I would genuinely like to hear how it behaves on your glasses - especially glasses I do not own. Which model, colour or mono display, how many lines it shows, how long sync takes, whether the order survives, and whether notifications behave or arrive as ghosts after you switch lists. The interesting result is not whether it works on Rokid; it is where the same simple calendar trick works, where it breaks, and what each maker would need to change to make lists a first-class feature.</p>
+<p>Email me at <a href="mailto:ian@websurfaces.uk">ian@websurfaces.uk</a> with your glasses model and what happened. With your permission, useful results can be added to this page so the next reader starts from evidence rather than guesswork.</p>
 <p class="spec">Note: Meta Ray-Ban Display glasses are not supported using this methodology at present.</p>
 </article>
 <footer><span>© 2026 Web Surfaces Ltd - Ian Walker, Gloucestershire</span><span><a href="mailto:ian@websurfaces.uk">ian@websurfaces.uk</a></span></footer>
