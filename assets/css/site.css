@@ -88,3 +88,6 @@ article h2{border-bottom:none;padding-bottom:12px;background:linear-gradient(to 
 .catlist{list-style:none;padding:0;margin:8px 0 26px}
 .catlist li{font-family:Georgia,serif;font-size:17.5px;color:#d7e7f8;padding:5px 0;border-bottom:1px solid #17345e}
 .catlist .n{color:var(--faint);font-size:14px}
+/* Categories first in nav (Ian, 20 Dec 2026) - CSS order, HTML unchanged */
+nav{display:flex;flex-wrap:wrap}
+nav a[href$="categories/index.html"]{order:-1;margin-left:0}
