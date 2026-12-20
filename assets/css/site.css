@@ -73,3 +73,18 @@ article h2{border-bottom:none;padding-bottom:12px;background:linear-gradient(to 
 @media(max-width:520px){.bar-row{grid-template-columns:104px 1fr 36px;font-size:12px}}
 
 .promptbox{background:rgba(4,18,43,.72);border:1px solid var(--line);border-radius:4px;padding:18px;white-space:pre-wrap;word-break:break-word;font:13.5px/1.55 "Courier New",monospace;color:#dcebfb;max-height:640px;overflow:auto}
+
+/* CES 2027 hub visit cards: text/status cards, no pills */
+.visitgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin:16px 0 30px}
+.visitcard{border:1px solid var(--line);background:rgba(10,36,80,.45);padding:18px 20px}
+.visitcard h3{font-size:21px;line-height:1.25;margin:6px 0 8px}
+.visitcard h3 a{color:#fff;text-decoration:none}.visitcard h3 a:hover{color:var(--pale)}
+.visitcard p{margin:0;color:#b9d9f7;font-family:Georgia,serif;font-size:16px}
+
+/* CES 2027 tag chips and category lists: squared, no pills */
+.tagchips{margin:14px 0 4px;font:700 12px Arial;letter-spacing:.08em;text-transform:uppercase}
+.tagchips a{display:inline-block;border:1px solid var(--line);background:rgba(10,36,80,.45);color:var(--pale);text-decoration:none;padding:5px 10px;margin:0 6px 6px 0}
+.tagchips a:hover{color:#fff;background:var(--blue)}
+.catlist{list-style:none;padding:0;margin:8px 0 26px}
+.catlist li{font-family:Georgia,serif;font-size:17.5px;color:#d7e7f8;padding:5px 0;border-bottom:1px solid #17345e}
+.catlist .n{color:var(--faint);font-size:14px}
